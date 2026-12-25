@@ -1,54 +1,38 @@
-import ProjectCard from "@/components/portfolio/ProjectCard";
-import { projects } from "./portfolio.json";
-import { Metadata } from "next";
-import PageTitle from "@/components/PageTitle";
+import type { Metadata } from "next";
+import { ProjectsDirectory } from "@/components/portfolio/ProjectsDirectory";
+import { PROFILE, SITE_URL } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Projects | Abdullah Ayman",
+  title: "Projects Directory",
   description:
-    "Explore my portfolio of real-world projects built with React, Next.js, and modern web technologies. Fast, scalable, and production-ready applications.",
-  keywords: [
-    "portfolio projects",
-    "web development projects",
-    "React portfolio",
-    "Next.js projects",
-    "frontend developer work",
-    "Abdullah Ayman portfolio",
-  ],
+    "Explore CoreVera enterprise front-end micro-frontend systems and selected public freelance web apps built with React, Next.js, and TypeScript — plus extra mobile & delivery platform work.",
   openGraph: {
-    title: "My Projects | Web Developer Portfolio",
+    title: `Projects Directory | ${PROFILE.name}`,
     description:
-      "A collection of scalable, production-ready web apps built using React and Next.js.",
-    url: "https://portfolio-abdullahaymn.vercel.app/projects",
-    siteName: "Abdullah Ayman Portfolio",
+      "Enterprise front-end micro-frontends & selected freelance web builds, plus extra React Native mobile & CI/CD work.",
+    url: `${SITE_URL}/portfolio`,
     type: "website",
-    images: ["/Abdullah-vector.png"],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "My Projects | Abdullah Ayman",
-    description:
-      "A showcase of real-world React & Next.js applications I developed.",
-    images: ["/Abdullah-vector.png"],
-  },
-  robots: { index: true, follow: true },
 };
 
-export default function page() {
+export default function PortfolioPage() {
   return (
-    <div>
-      <PageTitle
-        title="My Projects Portfolio"
-        desc="Explore a curated collection of web applications and real-world projects built with React, Next.js, and modern technologies. Fast, scalable, and crafted with best practices and care."
-      />
-
-      <div className="min-h-screen px-2 md:px-4 lg:px-10 bg-gradient-to-b from-black to-gray-900 text-white">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+    <div className="flex flex-col gap-4">
+      <div className="border-b border-[var(--os-bevel-mid)] pb-3">
+        <span className="font-mono text-[10px] font-bold tracking-wider text-[var(--os-amber)]">
+          ~/abdullah/portfolio
+        </span>
+        <h1 className="mt-1 font-pixel text-xl text-[var(--os-text)] sm:text-2xl">
+          PROJECTS.DIR
+        </h1>
+        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--os-muted)] sm:text-sm">
+          Enterprise front-end micro-frontends from CoreVera and selected
+          freelance web builds — plus extra mobile and CI/CD workflow work.
+        </p>
       </div>
+
+      <ProjectsDirectory projects={PROJECTS} />
     </div>
   );
 }

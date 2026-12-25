@@ -1,117 +1,153 @@
-import Card from "@/components/Card";
 import Image from "next/image";
-import profile from "@/assets/images/abdullah.webp";
-import Hire from "@/components/Hire";
-import ContactForm from "@/components/contact/ContactForm";
+import Link from "next/link";
+import profilePhoto from "@/assets/images/abdullah.webp";
+import { HomeTerminal } from "@/components/home/HomeTerminal";
+import { ResumeDocIcon } from "@/components/os/PixelIcons";
+import { PROFILE } from "@/data/profile";
+import { PROJECTS } from "@/data/projects";
 
-export default function Home() {
+export default function HomePage() {
+  const featuredEnterprise = PROJECTS.filter((p) => p.group === "enterprise").slice(
+    0,
+    2
+  );
+  const featuredFreelance = PROJECTS.filter((p) => p.group === "freelance").slice(
+    0,
+    2
+  );
+  const featured = [...featuredEnterprise, ...featuredFreelance];
+
   return (
-    <div className="space-y-6">
-      {/* Hero Section Card */}
-      <Card>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-center">
-          {/* Profile Image Section */}
-          <div className="flex justify-center lg:justify-start order-2 lg:order-1 ">
-            <div className="relative group mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500 via-purple-500 to-green-500 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300 animate-pulse" />
-              <Image
-                src={profile}
-                alt="ABDULLAH AYMAN"
-                width={240}
-                height={240}
-                loading="eager"
-                draggable={false}
-                className="relative rounded-full shadow-2xl border-4 border-white/80 dark:border-white/30 outline outline-[5px] outline-[#7c5cdb] outline-offset-4 transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(124,92,219,0.6)]"
-                style={{
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 99% 93% at 54% 60%, white 98%, transparent 100%)",
-                  maskImage:
-                    "radial-gradient(ellipse 99% 93% at 54% 60%, white 98%, transparent 100%)",
-                }}
-              />
+    <div className="flex flex-col gap-4">
+      {/* Hero Section */}
+      <section className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[120px_1fr] sm:gap-5">
+        <div className="bevel-in mx-auto flex w-fit flex-col items-center gap-1.5 bg-[var(--os-sunken)] p-2 sm:mx-0">
+          <div className="relative h-24 w-24 overflow-hidden border-2 border-[var(--os-accent)] bg-[#0c2b26] sm:h-[104px] sm:w-[104px]">
+            <Image
+              src={profilePhoto}
+              alt={PROFILE.name}
+              width={112}
+              height={112}
+              sizes="112px"
+              priority
+              draggable={false}
+              className="h-full w-full object-cover object-[center_15%]"
+            />
+            <span className="absolute right-0.5 bottom-0.5 bg-[var(--os-amber)] px-1 py-0.5 font-pixel text-[8px] font-bold text-[var(--os-amber-fg)]">
+              {PROFILE.levelLabel}
+            </span>
+          </div>
+          <span className="font-mono text-[9.5px] font-bold text-[var(--os-accent)]">
+            ● {PROFILE.companyLabel}
+          </span>
+        </div>
+
+        <div className="min-w-0 text-center sm:text-left">
+          <span className="inline-block border border-[var(--os-amber)] bg-[var(--os-sunken)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[var(--os-amber)]">
+            {PROFILE.badge}
+          </span>
+
+          <h1 className="mt-2 font-pixel text-xl leading-snug text-[var(--os-text)] sm:text-2xl lg:text-[26px]">
+            HI, I&apos;M {PROFILE.name.toUpperCase()}
+          </h1>
+
+          <p className="mt-1 text-sm font-semibold text-[var(--os-accent)] sm:text-base">
+            {PROFILE.headline}
+          </p>
+
+          <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--os-muted)] sm:text-sm">
+            {PROFILE.summary}
+          </p>
+
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <Link href="/contact" className="os-btn os-btn-primary">
+              ▶ SENDMAIL
+            </Link>
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="os-btn os-btn-cyan"
+            >
+              <ResumeDocIcon size={12} />
+              VIEW CV
+            </a>
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeFilename}
+              className="os-btn"
+            >
+              ↓ CV.PDF
+            </a>
+            <Link href="/portfolio" className="os-btn os-btn-amber">
+              ▤ PROJECTS [12+]
+            </Link>
+            <Link href="/about" className="os-btn">
+              ★ JOURNEY
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Telemetry Stat Strip */}
+      <section
+        aria-label="Engineering highlights"
+        className="grid grid-cols-3 gap-2 sm:gap-3"
+      >
+        {PROFILE.stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="bevel-in bg-[var(--os-sunken)] px-2.5 py-2 sm:px-3.5 sm:py-2.5"
+          >
+            <div className="font-mono text-[9px] uppercase tracking-wider text-[var(--os-muted)] sm:text-[10px]">
+              {stat.label}
+            </div>
+            <div className="mt-0.5 font-pixel text-xs text-[var(--os-accent)] sm:text-sm">
+              {stat.value}
             </div>
           </div>
+        ))}
+      </section>
 
-          {/* Hero Content Section */}
-          <div className="lg:col-span-2 order-1 lg:order-2 text-center lg:text-left">
-            <p className="inline-block text-xs sm:text-sm font-semibold uppercase tracking-wider text-green-400 bg-indigo-500/10 dark:bg-indigo-900/30 px-4 py-2 rounded-full mb-6 border border-indigo-500/20">
-              React • Next.js • Front‑End Developer
-            </p>
+      {/* Interactive Navigating CLI */}
+      <HomeTerminal />
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-6">
-              Hi, I&apos;m{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-rose-400 animate-gradient">
-                Abdullah Ayman
-              </span>
-            </h1>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 text-gray-700 dark:text-gray-300">
-              I build{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500">
-                high‑performance
-              </span>{" "}
-              web apps that scale.
-            </h2>
-
-            <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed mx-auto lg:mx-0">
-              Front‑End Developer specialized in{" "}
-              <strong className="text-indigo-600 dark:text-indigo-400">
-                React
-              </strong>{" "}
-              and{" "}
-              <strong className="text-indigo-600 dark:text-indigo-400">
-                Next.js
-              </strong>
-              . I turn complex ideas into clean, fast, and SEO‑friendly
-              interfaces — used in startups, enterprise dashboards and freelance
-              projects.
-            </p>
-
-            <Hire />
-          </div>
+      {/* Quick Featured Projects */}
+      <section aria-label="Featured work" className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--os-bevel-mid)] pb-1.5">
+          <h2 className="font-pixel text-xs text-[var(--os-amber)]">
+            ★ FEATURED BUILDS
+          </h2>
+          <Link
+            href="/portfolio"
+            className="font-mono text-[11px] font-semibold text-[var(--os-cyan)] hover:underline"
+          >
+            VIEW FULL DIRECTORY [12+] ►
+          </Link>
         </div>
-      </Card>
 
-      {/* Skills & Expertise Card */}
-      <Card>
-        <div className="mb-6">
-          <h3 className="text-2xl sm:text-3xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-rose-500">
-            Skills & Expertise
-          </h3>
-          <p className="text-gray-600 dark:text-gray-400">
-            Technologies and practices I specialize in
-          </p>
-        </div>
-        <ul className="grid grid-cols-1  md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[
-            "React & Next.js",
-            "TypeScript & JavaScript",
-            "State Management",
-            "Micro Frontends",
-            "Performance & Lazy Loading",
-            "SEO‑Friendly Apps",
-            "Auth & Secure State",
-            "Clean Architecture",
-            "Responsive & Mobile-first Design",
-            "UI/UX Best Practices",
-            "Tailwind CSS & Styled Components",
-            "Internationalization (i18n)",
-          ].map((skill, index) => (
-            <li
-              key={index}
-              className="flex items-center !justify-start gap-3 p-4 rounded-xl bg-gradient-to-br from-white/50 to-white/10 dark:from-gray-800/50 dark:to-gray-900/50 border border-gray-200/50 dark:border-gray-700/50 hover:border-indigo-400/50 dark:hover:border-indigo-500/50 transition-all duration-200 hover:shadow-lg hover:scale-[1.02]"
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {featured.map((project) => (
+            <Link
+              key={project.id}
+              href={`/portfolio/${project.id}`}
+              className="bevel-in group flex flex-col justify-between gap-1.5 bg-[var(--os-sunken)] p-3 transition-colors hover:border-[var(--os-accent)]"
             >
-              <span className="w-3 h-3 rounded-full bg-gradient-to-r from-rose-400 to-indigo-400 flex-shrink-0 animate-pulse" />
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                {skill}
-              </span>
-            </li>
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-mono text-xs font-bold text-[var(--os-text)] group-hover:text-[var(--os-accent)]">
+                  {project.shortTitle}
+                </span>
+                <span className="shrink-0 border border-[var(--os-amber)] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[var(--os-amber)]">
+                  {project.badge}
+                </span>
+              </div>
+              <p className="text-[11.5px] leading-snug text-[var(--os-muted)]">
+                {project.shortDescription}
+              </p>
+            </Link>
           ))}
-        </ul>
-      </Card>
-
-      {/* CONTACT ME */}
-      <ContactForm />
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,66 +1,69 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Silkscreen, Space_Grotesk } from "next/font/google";
+import { OsProvider } from "@/components/os/OsContext";
+import { OsShell } from "@/components/os/OsShell";
+import { PROFILE, SITE_URL } from "@/data/profile";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
-import ScrollToTop from "@/components/ScrollToTop";
-import Footer from "@/components/layout/Footer";
-import NavBar from "@/components/layout/Header";
-import Particles from "@/components/Particles/Particles";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-silkscreen",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Abdullah Ayman - Web Developer Portfolio",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${PROFILE.name} — ${PROFILE.title}`,
+    template: `%s | ${PROFILE.name}`,
+  },
   description:
-    "Professional web developer portfolio showcasing innovative web solutions, modern technologies, and creative digital experiences. Explore my projects, skills, and expertise in web development.",
+    "Front-End Engineer specializing in React 19, Next.js, TypeScript, federated Micro-Frontends, and scalable UI systems — with extra hands-on ability in React Native mobile apps, Azure DevOps CI/CD, and backend collaboration.",
   keywords: [
-    "web developer",
-    "portfolio",
     "Abdullah Ayman",
-    "web development",
-    "frontend developer",
-    "full stack developer",
+    "Front-End Engineer",
+    "Frontend Engineer",
     "React",
     "Next.js",
+    "TypeScript",
+    "Micro-Frontends",
+    "Module Federation",
+    "React Native",
+    "Expo",
+    "Azure DevOps",
+    "ERP",
+    "Portfolio",
   ],
-  authors: [{ name: "Abdullah Ayman" }],
-  creator: "Abdullah Ayman",
-  icons: {
-    icon: "/Abdullah-vector.png",
-    apple: "/Abdullah-vector.png",
-  },
+  authors: [{ name: PROFILE.name }],
+  creator: PROFILE.name,
   openGraph: {
-    title: "Abdullah Ayman - Web Developer Portfolio",
+    title: `${PROFILE.name} — ${PROFILE.title}`,
     description:
-      "Professional web developer portfolio showcasing innovative web solutions, modern technologies, and creative digital experiences.",
-    url: "https://portfolio-abdullahaymn.vercel.app",
-    siteName: "Abdullah Ayman Portfolio",
+      "Core Front-End Engineering: React 19 & Next.js micro-frontends, shared UI systems, and freelance web apps — plus extra React Native & CI/CD workflow capability.",
+    url: SITE_URL,
+    siteName: `${PROFILE.name} // ${PROFILE.osName}`,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/Abdullah-vector.png",
-        width: 1200,
-        height: 630,
-        alt: "Abdullah Ayman - Web Developer Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abdullah Ayman - Web Developer Portfolio",
+    title: `${PROFILE.name} — ${PROFILE.title}`,
     description:
-      "Professional web developer portfolio showcasing innovative web solutions and modern technologies.",
-    creator: "@abdullahayman",
-    images: ["/Abdullah-vector.png"],
+      "Core Front-End Engineering: React 19 & Next.js micro-frontends, shared UI systems, and freelance web apps — plus extra React Native & CI/CD workflow capability.",
+    creator: PROFILE.twitterHandle,
   },
   robots: {
     index: true,
@@ -74,31 +77,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <CustomCursor />
-        <ScrollToTop />
-        {/* Particles Background - Fixed behind all content */}
-        <div className="fixed inset-0 w-full h-full -z-10 pointer-events-none">
-          <Particles
-            particleColors={["#26a77d", "#ffffff"]}
-            particleCount={200}
-            particleSpread={10}
-            speed={0.1}
-            particleBaseSize={100}
-            moveParticlesOnHover={true}
-            alphaParticles={false}
-            disableRotation={false}
-          />
-        </div>
-        {/* Main Content - Above particles */}
-        <div className="relative flex flex-col min-h-screen z-10 ">
-          <NavBar />
-          <main className="flex-1 p-[10px]">{children}</main>
-          <Footer />
-        </div>
+    <html
+      lang="en"
+      data-theme="crt"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${silkscreen.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased">
+        <OsProvider>
+          <OsShell>{children}</OsShell>
+        </OsProvider>
       </body>
     </html>
   );

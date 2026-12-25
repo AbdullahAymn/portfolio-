@@ -1,45 +1,38 @@
-import ContactForm from "@/components/contact/ContactForm";
-import PageTitle from "@/components/PageTitle";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { TerminalMail } from "@/components/contact/TerminalMail";
+import { PROFILE, SITE_URL } from "@/data/profile";
 
 export const metadata: Metadata = {
-  title: "Contact Me | Abdullah Ayman",
+  title: "Contact",
   description:
-    "Get in touch with Abdullah Ayman for collaborations, freelance work, or hiring opportunities. Front-End Developer specialized in React & Next.js.",
-  keywords: [
-    "contact Abdullah Ayman",
-    "hire front-end developer",
-    "React developer contact",
-    "Next.js developer Egypt",
-    "web developer hire",
-  ],
+    "Get in touch with Abdullah Ayman for Front-End Engineering roles, React/Next.js web architecture, freelance builds, or flexible cross-workflow support (mobile / CI-CD).",
   openGraph: {
-    title: "Contact Me | Front-End Developer",
+    title: `Contact | ${PROFILE.name}`,
     description:
-      "Reach out for freelance projects, job opportunities, or technical collaborations.",
-    url: "https://portfolio-abdullahaymn.vercel.app/contact",
+      "Send a message via the multi-line terminal mailer or connect directly via email, phone, or social links.",
+    url: `${SITE_URL}/contact`,
     type: "website",
-    images: ["/Abdullah-vector.png"],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Abdullah Ayman",
-    description:
-      "Contact a React & Next.js Front-End Developer for work opportunities or collaborations.",
-    images: ["/Abdullah-vector.png"],
-  },
-  robots: { index: true, follow: true },
 };
 
-export default function Page() {
+export default function ContactPage() {
   return (
-    <div>
-      <PageTitle
-        title="Get in Touch"
-        desc="Let’s connect — send me a message!"
-      />
+    <div className="flex flex-col gap-4">
+      <div className="border-b border-[var(--os-bevel-mid)] pb-3">
+        <span className="font-mono text-[10px] font-bold tracking-wider text-[var(--os-amber)]">
+          ~/abdullah/contact
+        </span>
+        <h1 className="mt-1 font-pixel text-xl text-[var(--os-text)] sm:text-2xl">
+          SENDMAIL.SH
+        </h1>
+        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--os-muted)] sm:text-sm">
+          Open to Front-End Engineering roles, scalable web architecture, and
+          freelance builds — with extra flexibility to support mobile or CI/CD
+          workflows.
+        </p>
+      </div>
 
-      <ContactForm />
+      <TerminalMail />
     </div>
   );
 }
