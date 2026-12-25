@@ -1,4 +1,4 @@
-export const SITE_URL = "https://portfolio-abdullahaymn.vercel.app";
+export const SITE_URL = "https://abdullah-aymn-portfolio.vercel.app";
 
 export interface SocialLink {
   label: string;

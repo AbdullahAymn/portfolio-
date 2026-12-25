@@ -12,13 +12,13 @@
 │                   ABDULLAH AYMAN  //  FRONT-END ENGINEER                         │
 │         React 19 · Next.js 16 · TypeScript · Micro-Frontends (+ RN & CI/CD)      │
 │                                                                                  │
-│  [LIVE] https://portfolio-abdullahaymn.vercel.app                  [STATUS: OK]  │
+│  [LIVE] https://abdullah-aymn-portfolio.vercel.app                  [STATUS: OK]  │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 # ABDULLAH_OS — Abdullah Ayman's Portfolio
 
-[![Live Portfolio](https://img.shields.io/badge/LIVE-ABDULLAH__OS-26d98c?style=flat-square&logo=vercel&logoColor=white&labelColor=0a0f14)](https://portfolio-abdullahaymn.vercel.app)
+[![Live Portfolio](https://img.shields.io/badge/LIVE-ABDULLAH__OS-26d98c?style=flat-square&logo=vercel&logoColor=white&labelColor=0a0f14)](https://abdullah-aymn-portfolio.vercel.app)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-0a0f14?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-0a0f14?style=flat-square&logo=react&logoColor=61dafb)](https://react.dev/)
 [![TypeScript 5](https://img.shields.io/badge/TypeScript-5-0a0f14?style=flat-square&logo=typescript&logoColor=3178c6)](https://www.typescriptlang.org/)
@@ -83,17 +83,17 @@ Designed as an interactive late-90s **Linux / Windows 95 Workstation × Arcade �
 ### Terminal `curl` Mode
 
 ```bash
-curl https://portfolio-abdullahaymn.vercel.app                    # HOME.EXE banner + neofetch + BYTE
-curl https://portfolio-abdullahaymn.vercel.app/portfolio          # Two-tier CoreVera + freelance list
-curl https://portfolio-abdullahaymn.vercel.app/portfolio/eduvera-erp  # Case study inspector
-curl https://portfolio-abdullahaymn.vercel.app/about              # 8-stage Arcade Journey
-curl https://portfolio-abdullahaymn.vercel.app/skills             # 16-item ANSI skills matrix
-curl https://portfolio-abdullahaymn.vercel.app/contact            # Direct links + POST curl snippet
-curl https://portfolio-abdullahaymn.vercel.app/pet                # PET BYTE sprite, fact & clock
-curl "https://portfolio-abdullahaymn.vercel.app/?plain=1"         # Plain text (no ANSI colors)
+curl https://abdullah-aymn-portfolio.vercel.app                    # HOME.EXE banner + neofetch + BYTE
+curl https://abdullah-aymn-portfolio.vercel.app/portfolio          # Two-tier CoreVera + freelance list
+curl https://abdullah-aymn-portfolio.vercel.app/portfolio/eduvera-erp  # Case study inspector
+curl https://abdullah-aymn-portfolio.vercel.app/about              # 8-stage Arcade Journey
+curl https://abdullah-aymn-portfolio.vercel.app/skills             # 16-item ANSI skills matrix
+curl https://abdullah-aymn-portfolio.vercel.app/contact            # Direct links + POST curl snippet
+curl https://abdullah-aymn-portfolio.vercel.app/pet                # PET BYTE sprite, fact & clock
+curl "https://abdullah-aymn-portfolio.vercel.app/?plain=1"         # Plain text (no ANSI colors)
 ```
 
-> **Windows PowerShell 5.1:** `curl` is a built-in alias for `Invoke-WebRequest`, which shows a script warning and prints an object summary. Use **`curl.exe`** (e.g. `curl.exe https://portfolio-abdullahaymn.vercel.app`) or **`irm`** (`irm https://portfolio-abdullahaymn.vercel.app`) instead.
+> **Windows PowerShell 5.1:** `curl` is a built-in alias for `Invoke-WebRequest`, which shows a script warning and prints an object summary. Use **`curl.exe`** (e.g. `curl.exe https://abdullah-aymn-portfolio.vercel.app`) or **`irm`** (`irm https://abdullah-aymn-portfolio.vercel.app`) instead.
 >
 > Pass `-H "Accept: text/html"` with `curl` to fetch raw HTML instead of the ANSI terminal view.
 
@@ -242,7 +242,7 @@ All site content lives in strictly typed modules under `data/`:
 
 **Abdullah Ayman** — Front-End Engineer (Egypt, UTC+2)
 
-- **Live Portfolio:** [portfolio-abdullahaymn.vercel.app](https://portfolio-abdullahaymn.vercel.app)
+- **Live Portfolio:** [abdullah-aymn-portfolio.vercel.app](https://abdullah-aymn-portfolio.vercel.app)
 - **Email:** [abdullahayman40474@gmail.com](mailto:abdullahayman40474@gmail.com)
 - **GitHub:** [github.com/AbdullahAymn](https://github.com/AbdullahAymn)
 - **LinkedIn:** [linkedin.com/in/aabdullah-ayyman](https://www.linkedin.com/in/aabdullah-ayyman/)

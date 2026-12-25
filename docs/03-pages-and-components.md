@@ -40,7 +40,7 @@ Complete inventory of every route, API endpoint, component, copy block, dataset,
   - Keywords: `["web developer", "portfolio", "Abdullah Ayman", "web development", "frontend developer", "full stack developer", "React", "Next.js"]`
   - Author/Creator: `"Abdullah Ayman"`
   - Icon / OG Image / Twitter Image: `"/Abdullah-vector.png"`
-  - OpenGraph URL: `"https://portfolio-abdullahaymn.vercel.app"`, Site Name: `"Abdullah Ayman Portfolio"`, Locale: `"en_US"`, Type: `"website"`
+  - OpenGraph URL: `"https://abdullah-aymn-portfolio.vercel.app"`, Site Name: `"Abdullah Ayman Portfolio"`, Locale: `"en_US"`, Type: `"website"`
   - Twitter: `summary_large_image`, creator `"@abdullahayman"`
   - Robots: `index: true, follow: true`
 - **Footer (`components/layout/Footer.tsx`):**
@@ -79,7 +79,7 @@ Inherits Root Layout metadata. Contains 3 vertical sections (`space-y-6`):
 - **Metadata:**
   - Title: `"About Me | Abdullah Ayman"`
   - Description: `"Learn more about Abdullah Ayman, a Front-End Developer specialized in React & Next.js. I build fast, scalable, and SEO-focused web apps for startups and businesses."`
-  - OG URL: `"https://portfolio-abdullahaymn.vercel.app/about"`, type `"profile"`
+  - OG URL: `"https://abdullah-aymn-portfolio.vercel.app/about"`, type `"profile"`
 - **Header (`<PageTitle>`):** Title `"About Me"`, Desc `"Curious about who I am? Let’s get to know me better!"`
 - **2-Column Layout (`1:2` on `lg`):**
   - **Left (sticky on `lg`):** `<IconComponents />` — 6 animated tech tiles (React, Next.js, JavaScript, CSS, Tailwind, Node.js).
@@ -115,7 +115,7 @@ Inherits Root Layout metadata. Contains 3 vertical sections (`space-y-6`):
 - **Metadata:**
   - Title: `"Projects | Abdullah Ayman"`
   - Description: `"Explore my portfolio of real-world projects built with React, Next.js, and modern web technologies. Fast, scalable, and production-ready applications."`
-  - OG URL currently `"https://portfolio-abdullahaymn.vercel.app/projects"` (mismatch with `/portfolio` route).
+  - OG URL currently `"https://abdullah-aymn-portfolio.vercel.app/projects"` (mismatch with `/portfolio` route).
 - **Header (`<PageTitle>`):** Title `"My Projects Portfolio"`, Desc `"Explore a curated collection of web applications and real-world projects built with React, Next.js, and modern technologies. Fast, scalable, and crafted with best practices and care."`
 - **Grid:** `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8` inside `max-w-6xl mx-auto`, rendering `<ProjectCard />` for each of the 8 projects in `portfolio.json`.
 
@@ -133,7 +133,7 @@ Inherits Root Layout metadata. Contains 3 vertical sections (`space-y-6`):
 - **Metadata:**
   - Title: `"Contact Me | Abdullah Ayman"`
   - Description: `"Get in touch with Abdullah Ayman for collaborations, freelance work, or hiring opportunities. Front-End Developer specialized in React & Next.js."`
-  - OG URL: `"https://portfolio-abdullahaymn.vercel.app/contact"`
+  - OG URL: `"https://abdullah-aymn-portfolio.vercel.app/contact"`
 - **Header (`<PageTitle>`):** Title `"Get in Touch"`, Desc `"Let’s connect — send me a message!"`
 - **Body:** `<ContactForm />`:
   - **Left Info Cards (`InfoLabel`):**

@@ -135,7 +135,7 @@ export default function OpenGraphImage() {
           >
             <span>~/abdullah/home — EGYPT (UTC+2)</span>
             <span style={{ color: "#38bdf8" }}>
-              portfolio-abdullahaymn.vercel.app
+              abdullah-aymn-portfolio.vercel.app
             </span>
           </div>
         </div>

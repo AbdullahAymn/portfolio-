@@ -206,7 +206,7 @@ The portfolio has solid visual ambition (WebGL particles, glassmorphism cards, 3
 ### 4.3 [MEDIUM] SEO & Metadata Gaps
 - **Where:** `app/layout.tsx`, `app/portfolio/page.tsx`, `app/portfolio/[id]/page.tsx`
 - **Issues:**
-  - Missing `metadataBase: new URL("https://portfolio-abdullahaymn.vercel.app")` in `app/layout.tsx`.
+  - Missing `metadataBase: new URL("https://abdullah-aymn-portfolio.vercel.app")` in `app/layout.tsx`.
   - `app/portfolio/page.tsx:22` sets `openGraph.url` to `.../projects` instead of `.../portfolio`.
   - `app/layout.tsx:62` sets `twitter.creator: "@abdullahayman"`, inconsistent with `https://x.com/Aybbekk` in `Header.tsx:33`.
   - `app/portfolio/[id]/page.tsx` `generateMetadata` omits `openGraph` and `twitter` metadata (including project `thumbnail`).
