@@ -12,7 +12,7 @@
 │                   ABDULLAH AYMAN  //  FRONT-END ENGINEER                         │
 │         React 19 · Next.js 16 · TypeScript · Micro-Frontends (+ RN & CI/CD)      │
 │                                                                                  │
-│  [LIVE] https://abdullah-aymn-portfolio.vercel.app                  [STATUS: OK]  │
+│  [LIVE] https://abdullah-aymn-portfolio.vercel.app                  [STATUS: OK] │
 └──────────────────────────────────────────────────────────────────────────────────┘
 ```
 
